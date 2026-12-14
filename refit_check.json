@@ -1,0 +1,66 @@
+{
+  "procedure": "python -B reproduce.py train-all",
+  "scope": "All learned methods in the original benchmark. Post hoc matched GRU is separate.",
+  "versions": {
+    "Python": "3.11.8",
+    "torch": "2.5.1+cpu",
+    "numpy": "1.26.4",
+    "scikit-learn": "1.7.2",
+    "xgboost": "3.2.0"
+  },
+  "selected": "Transformer",
+  "tests": {
+    "standard": {
+      "rows": 3072,
+      "max_abs_difference_ms": {
+        "MLP": 0.0,
+        "GRU": 0.0,
+        "LSTM": 0.0,
+        "TCN": 0.0,
+        "Transformer": 0.0,
+        "PatchEncoder": 0.0,
+        "XGB": 0.0,
+        "HistGB": 0.0,
+        "JointGRU": 0.0,
+        "AC": 0.0,
+        "Original": 0.0,
+        "PassiveGRU": 0.0,
+        "LastState": 0.0,
+        "Shallow": 0.0,
+        "ResidualMAE": 0.0,
+        "Global": 0.0,
+        "DynamicMAE": 0.0,
+        "Last": 0.0,
+        "Probe": 0.0,
+        "Roll": 0.0,
+        "Wrong": 0.0
+      }
+    },
+    "irregular": {
+      "rows": 3072,
+      "max_abs_difference_ms": {
+        "MLP": 0.0,
+        "GRU": 0.0,
+        "LSTM": 0.0,
+        "TCN": 0.0,
+        "Transformer": 0.0,
+        "PatchEncoder": 0.0,
+        "XGB": 0.0,
+        "HistGB": 0.0,
+        "JointGRU": 0.0,
+        "AC": 0.0,
+        "Original": 0.0,
+        "PassiveGRU": 0.0,
+        "LastState": 0.0,
+        "Shallow": 0.0,
+        "ResidualMAE": 0.0,
+        "Global": 0.0,
+        "DynamicMAE": 0.0,
+        "Last": 0.0,
+        "Probe": 0.0,
+        "Roll": 0.0,
+        "Wrong": 0.0
+      }
+    }
+  }
+}

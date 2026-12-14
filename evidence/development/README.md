@@ -1,0 +1,17 @@
+# Development comparisons for ActiveContext
+
+Run `python -B verify.py` from this folder with NumPy installed. The script recomputes paired differences, library win counts and 95% percentile intervals. It uses 20,000 whole-library resamples and seeds 121401 and 121402 respectively. A positive difference means that the second method has lower mean absolute error (MAE). Intervals are descriptive for secondary comparisons.
+
+## What the table records
+
+Each row of `library_mae.csv` is one document library under one schedule. All method values are MAEs in milliseconds. The two cohorts each use 16 newly generated libraries. Indices 1 through 16 refer to the same libraries across schedules inside a cohort only. Both starts contribute 96 targets per library after 16 completed probe and user pairs. In total, each cohort supplies 3,072 forecasts per schedule. The two starts initially share a delay process or use independent processes. The switch indices mark the first round of each new relationship, counting from zero. On the standard schedule the relationship flips once at 64. The irregular schedule has three switches.
+
+The user target is elapsed time for the first application exchange in a controlled local TLS session. The current fixed read completes before the user starts. The server and client run in separate local processes. The measurement excludes session establishment and ends when the encrypted reply arrives. Inference used stored observations in time order. Switch indices were withheld.
+
+- Cohort A corresponds to the initial evaluation. Its primary schedule was the single switch. A short-history diagnostic outperformed v1 under irregular switching. The short version computes the same changes and seven current features, then passes only the latest ten-feature row to the recurrent encoder. Changes retain information from the preceding pair.
+- Cohort B corresponds to the separate follow-up. Its primary comparison was v1.1 versus v1 with three switches. Four alternative views per shared training series switched between two actual measured reads at per-round probabilities of 4%, 8%, 12% and 16%. Training windows grew from 17,664 to 33,024 by reusing ordinary targets. The architecture and optimization rules stayed fixed, but the number of updates per epoch increased. The augmented short version uses these same extra views. Blank augmented columns in A preserve the original comparison.
+- The test cohorts use distinct document seeds. Both draw from the same application templates. A used serial collection and B allowed two libraries in parallel. Compare methods within a cohort and schedule. The main model benchmark uses a third cohort.
+
+## Provenance and limits
+
+The source tables are the main rows of the original ActiveContext model study under `env/results/{schedule}/libraries.csv` for A and `env/followup/new_{schedule}/libraries.csv` for B. The fields Shallow, AC, Shallowplus and ACplus map to short, v1, augmented short and v1.1. The four sealed prediction streams and their model-manifest hashes were checked before export. The paired, saved predictions and outcomes reproduced the exported library means to within 1e-12 ms. Each forecast averaged three initializations before scoring. The release includes only aggregate errors and schedule indices for these cohorts. Verification here reproduces the table arithmetic and cannot refit the two earlier experiments or validate the original instrumentation.
